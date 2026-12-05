@@ -30,7 +30,6 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorManager.kBlackColor,
-
       body: SizedBox(
         width: double.infinity,
         child: Column(
