@@ -14,6 +14,7 @@ class ConstValue {
       'يمكنك إضافة  ما إذا كان الطالب دفع هذا الشهر أم لا وإضافة تاريخ الدفع';
   static const String next = 'التالي';
   static const String skip = 'تخطي';
+  static const String kExploreApp = 'إستكشف التطبيق';
 }
 
 class ConstListValues {

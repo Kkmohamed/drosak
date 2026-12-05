@@ -69,7 +69,7 @@ class CustomText extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        fontFamily: FontsManager.geDinerOneFont,
+        fontFamily: FontsName.geDinerOneFont,
         fontSize: 15,
         color: ColorManager.kWhiteColor,
         fontWeight: FontWeight.w500,
