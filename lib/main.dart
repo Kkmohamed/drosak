@@ -25,7 +25,6 @@ Future<String?> getAndroidVersion() async {
   if (Platform.isAndroid) {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    print(androidInfo.version.release);
     return (androidInfo.version.release);
   }
   return null;

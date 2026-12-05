@@ -12,6 +12,8 @@ class ConstValue {
   static const String kOnBoardingText4 = ' يمكنك إضافة حضور وغياب كل طالب';
   static const String kOnBoardingText5 =
       'يمكنك إضافة  ما إذا كان الطالب دفع هذا الشهر أم لا وإضافة تاريخ الدفع';
+  static const String next = 'التالي';
+  static const String skip = 'تخطي';
 }
 
 class ConstListValues {
