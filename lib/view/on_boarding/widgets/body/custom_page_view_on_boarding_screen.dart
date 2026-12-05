@@ -8,14 +8,17 @@ class CustomPageViewOnBoardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-      controller: controller,
-      itemBuilder: (context, index) {
-        return CustomItemOnBoardingScreen(
-          onBoardingModel: ConstListValues.listOnBoardingImage[index],
-        );
-      },
-      itemCount: ConstListValues.listOnBoardingImage.length,
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: PageView.builder(
+        controller: controller,
+        itemBuilder: (context, index) {
+          return CustomItemOnBoardingScreen(
+            onBoardingModel: ConstListValues.listOnBoardingImage[index],
+          );
+        },
+        itemCount: ConstListValues.listOnBoardingImage.length,
+      ),
     );
   }
 }

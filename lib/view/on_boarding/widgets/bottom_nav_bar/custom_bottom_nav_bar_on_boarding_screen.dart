@@ -9,13 +9,15 @@ import 'package:flutter/material.dart';
 class CustomBottomNavBarOnBoardingScreen extends StatelessWidget {
   const new({
     super.key,
-    this.onPressed,
+    this.onPressedNext,
+    this.onPressedSkip,
     required this.dotCount,
     required this.outPutDotIndicator,
   });
   final int dotCount;
 
-  final void Function()? onPressed;
+  final void Function()? onPressedNext;
+  final void Function()? onPressedSkip;
   final Stream<int> outPutDotIndicator;
 
   @override
@@ -30,7 +32,10 @@ class CustomBottomNavBarOnBoardingScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          CustomText(text: ConstValue.skip),
+          InkWell(
+            onTap: onPressedSkip,
+            child: CustomText(text: ConstValue.skip),
+          ),
           Directionality(
             textDirection: TextDirection.rtl,
             child: StreamBuilder<int>(
@@ -46,7 +51,7 @@ class CustomBottomNavBarOnBoardingScreen extends StatelessWidget {
             ),
           ),
           InkWell(
-            onTap: onPressed,
+            onTap: onPressedNext,
             child: CustomText(text: ConstValue.next),
           ),
         ],

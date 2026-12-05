@@ -25,8 +25,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       bottomNavigationBar: CustomBottomNavBarOnBoardingScreen(
         outPutDotIndicator: _controller.outputDotIndicator,
         dotCount: ConstListValues.listOnBoardingImage.length,
-        onPressed: () {
+        onPressedNext: () {
           _controller.goNext();
+        },
+        onPressedSkip: () {
+          _controller.skip(context);
         },
       ),
       body: SafeArea(

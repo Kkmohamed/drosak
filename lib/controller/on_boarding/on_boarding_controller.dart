@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:drosak/core/resources/const_values.dart';
+import 'package:drosak/core/resources/duration_values_manager.dart';
+import 'package:drosak/core/resources/routes_manager.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingController {
@@ -34,8 +36,17 @@ class OnBoardingController {
     } else {
       currentIndex++;
     }
+    pageControllerOnBoardingScreen.animateToPage(
+      currentIndex,
+      duration: Duration(seconds: DurationValuesManager.s1),
+      curve: Curves.easeInOut,
+    );
     inputDotIndicator.add(currentIndex);
   }
 
-  void skip() {}
+  void skip(BuildContext context) {
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(RoutesName.kExploreAppScreen, (route) => false);
+  }
 }
