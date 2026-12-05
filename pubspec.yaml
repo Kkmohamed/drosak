@@ -33,6 +33,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_native_splash: ^2.4.8
+  flutter_screenutil: ^5.9.3
   flutter_svg: ^2.5.1
 
 dev_dependencies:

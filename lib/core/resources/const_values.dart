@@ -2,6 +2,8 @@ import 'package:drosak/core/resources/assets_values_manager.dart';
 import 'package:drosak/model/on_boarding/on_boarding_model.dart';
 
 class ConstValue {
+  static const double widthDesignScreen = 375;
+  static const double heghtDesignScreen = 812;
   static const String kOnBoardingText1 = 'يمكنك إضافة  بعض المراحل التعليمية ';
   static const String kOnBoardingText2 =
       'يمكنك إضافة  بعض المجموعات لكل مرحلة من المراحل التعليمية';
