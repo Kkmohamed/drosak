@@ -7,9 +7,16 @@ import 'package:drosak/core/resources/padding_manager.dart';
 import 'package:flutter/material.dart';
 
 class CustomBottomNavBarOnBoardingScreen extends StatelessWidget {
-  const new({super.key, required this.dotCount, required this.currentDot});
+  const new({
+    super.key,
+    this.onPressed,
+    required this.dotCount,
+    required this.outPutDotIndicator,
+  });
   final int dotCount;
-  final double currentDot;
+
+  final void Function()? onPressed;
+  final Stream<int> outPutDotIndicator;
 
   @override
   Widget build(BuildContext context) {
@@ -26,16 +33,22 @@ class CustomBottomNavBarOnBoardingScreen extends StatelessWidget {
           CustomText(text: ConstValue.skip),
           Directionality(
             textDirection: TextDirection.rtl,
-            child: DotsIndicator(
-              decorator: DotsDecorator(
-                activeColor: ColorManager.kWhiteColor,
-                color: ColorManager.kWhiteColor.withValues(alpha: 0.3),
+            child: StreamBuilder<int>(
+              stream: outPutDotIndicator,
+              builder: (context, snapshot) => DotsIndicator(
+                decorator: DotsDecorator(
+                  activeColor: ColorManager.kWhiteColor,
+                  color: ColorManager.kWhiteColor.withValues(alpha: 0.3),
+                ),
+                dotsCount: dotCount,
+                position: snapshot.data == null ? 0 : snapshot.data!.toDouble(),
               ),
-              dotsCount: dotCount,
-              position: currentDot,
             ),
           ),
-          CustomText(text: ConstValue.next),
+          InkWell(
+            onTap: onPressed,
+            child: CustomText(text: ConstValue.next),
+          ),
         ],
       ),
     );

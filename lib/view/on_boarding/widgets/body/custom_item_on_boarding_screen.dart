@@ -1,3 +1,5 @@
+import 'package:drosak/core/resources/fonts_manager.dart';
+import 'package:drosak/core/resources/height_manager.dart';
 import 'package:drosak/model/on_boarding/on_boarding_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -13,14 +15,14 @@ class CustomItemOnBoardingScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SvgPicture.asset(onBoardingModel.image, height: 200),
-          SizedBox(height: 50),
+          SizedBox(height: HeightManager.h50),
           Text(
             textAlign: TextAlign.center,
             onBoardingModel.text,
             style: TextStyle(
-              fontFamily: 'AA-GALAXY',
+              fontFamily: FontsManager.aaGalaxyFont,
               fontWeight: FontWeight.bold,
-              fontSize: 20,
+              fontSize: FontSizeManager.f20,
             ),
           ),
         ],
