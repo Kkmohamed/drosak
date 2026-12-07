@@ -6,5 +6,6 @@ class FontsName {
 }
 
 class FontsSize {
+  static double f15 = 15.sp;
   static double f20 = 20.sp;
 }
